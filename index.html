@@ -69,6 +69,7 @@ footer{background:var(--deep);color:#cbbfb5;padding:0 var(--g) 120px;font-size:1
 #faq{padding-bottom:104px}.week .days{gap:7px}.days button[aria-selected=true]{transform:translateY(-7px)}#try,#week,#premium,#faq{scroll-margin-top:20px}.days{scroll-margin-top:74px}}
 @media(max-width:860px) and (max-height:600px){.hero p{display:none}.hero h1{margin-bottom:14px}}
 @media(max-width:360px){.pick button b{font-size:16px}.week .chips button{font-size:14px}.days b{font-size:22px}}
+.ph{box-sizing:border-box}.ph iframe,.ph img{position:absolute!important;inset:10px;width:calc(100% - 20px)!important;height:calc(100% - 20px)!important;display:block}.ph.ok img{visibility:hidden}.ph.ok iframe{background:#F7F5F4}
 </style></head><body>
 <header><a class="logo" href="#top" aria-label="planbymee">planbymee</a><a class="btn " href="https://planbymee.github.io/join/">Join the free academy</a></header>
 <main id="top"><section id="stage"><div class="pin"><img class="still" src="home/cover.webp" alt="A laptop and a phone showing PLANBYMEE planners" width="1100" height="871"><canvas id="scene" aria-hidden="true"></canvas>
@@ -105,7 +106,7 @@ tabs.forEach((t,i)=>{t.onclick=()=>go(i+1);t.onkeydown=e=>{const k=e.key==='Arro
 /* tilt */
 if(matchMedia('(hover:hover)').matches&&!calm)Q('.pl').forEach(c=>{c.onpointermove=e=>{const r=c.getBoundingClientRect();c.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*13+'deg');c.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*9+'deg')};c.onpointerleave=()=>{c.style.removeProperty('--rx');c.style.removeProperty('--ry')}});
 /* live planner */
-const ph=$1('.ph'),load=u=>{Q('iframe',ph).forEach(x=>x.remove());const f=document.createElement('iframe');f.title='Live planner';f.src=u;f.style.opacity=0;f.onload=()=>f.style.opacity=1;ph.append(f)};Q('.pick button').forEach(b=>b.onclick=()=>{Q('.pick button').forEach(x=>x.setAttribute('aria-pressed',x===b));load(b.dataset.u)});new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();load('try/meal-planner/')}},{rootMargin:'300px'}).observe(ph);
+const ph=$1('.ph'),load=u=>{Q('iframe',ph).forEach(x=>x.remove());const f=document.createElement('iframe');f.title='Live planner';f.src=u;f.style.opacity=0;f.onload=()=>{f.style.opacity=1;ph.classList.add('ok')};ph.append(f)};Q('.pick button').forEach(b=>b.onclick=()=>{Q('.pick button').forEach(x=>x.setAttribute('aria-pressed',x===b));load(b.dataset.u)});new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();load('try/meal-planner/')}},{rootMargin:'300px'}).observe(ph);
 /* phone bar: only where it does not cover something you are using */
 const bar=$1('.bar'),stg=$1('#stage'),off=new Set;const upd=()=>{const past=stg.classList.contains('in')||scrollY>innerHeight*.9;bar.classList.toggle('on',past&&!off.size)};['#try','#week','#premium','.end'].forEach(s=>new IntersectionObserver(e=>{e[0].isIntersecting?off.add(s):off.delete(s);upd()},{rootMargin:'-45% 0px -20% 0px'}).observe($1(s)));addEventListener('scroll',upd,{passive:true});
 </script><script type="module" src="home/main.js?v=4"></script></body></html>
